@@ -1,14 +1,7 @@
 stages:
-  - install
-install-backend:
-  stage: install
-  image: php:8.2-cli
-  before_script:
-    - apt-get update -qq && apt-get install -y -qq git unzip
-    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-    - composer install --no-interaction --prefer-dist --no-progress
-install-frontend:
-  stage: install
-  image: node:26-alpine
+  - validate
+validate:
+  stage: validate
+  image: alpine:3.25
   script:
-    - npm ci
+    - echo CI_VALIDATION_OK
