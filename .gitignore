@@ -21,3 +21,13 @@ yarn-error.log
 # The state of the stack (R92): the local environment file, the data of the
 # database and the files of the gallery.
 var/
+
+# Repo standards: secrets and IDE artifacts (CLAUDE.md)
+.env.*
+!.env.example
+*.pem
+id_rsa*
+id_ed25519*
+.idea/
+.vscode/
+
